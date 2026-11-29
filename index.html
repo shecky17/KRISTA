@@ -72,7 +72,7 @@ footer{text-align:center;color:var(--mute);font-style:italic;padding:24px 16px;f
 .thx .info p{margin:0 0 8px}
 .thx .info p:last-child{margin:0}
 .thx .actions{justify-content:center;margin-top:16px}
-@media(prefers-color-scheme:dark){:root{--cream:#2a1114;--card:#3a1a1f;--ink:#fbeee0;--mute:#d3b4a6;--line:#5b2d34}.item.on{background:#4d1d27}.ico{background:#552830}.form input,.form textarea,.form select{background:#2a1114}.btn.alt{color:#f3d9a0;border-color:#f3d9a0}.sec-h h2,.total,.thx h2,.sub{color:#f3d9a0}.price{color:#ff8a9c}.thx .info,.note{background:#4d1d27}}
+@media(prefers-color-scheme:dark){:root{--cream:#2a1114;--card:#3a1a1f;--ink:#fbeee0;--mute:#d3b4a6;--line:#5b2d34}.item.on{background:#4d1d27}.ico{background:#552830}.form input,.form textarea,.form select{background:#2a1114}.btn.alt{color:#f3d9a0;border-color:#f3d9a0}.sec-h h2,.total,.thx h2,.sub{color:#f3d9a0}.price{color:#ff8a9c}.thx .info,.note{background:#4d1d27}.form .opt{background:#2a1114}.form .opt:has(input:checked){background:#4d1d27}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
 /* ===== Tampilan lebih lega per kategori ===== */
@@ -98,6 +98,30 @@ section + section{padding-top:40px;border-top:2px dashed var(--line)}
 /* ===== Foto produk ===== */
 .ph{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:#fbe7cf;display:block}
 .item.has-ph .ico{display:none}
+
+/* ===== Hampers: banner poster + baris ringkas ===== */
+.hbanner{margin:0 0 16px}
+.hbanner img{width:100%;height:auto;display:block;border-radius:14px;border:1.5px solid var(--line);background:#6e0f2b}
+.list{grid-template-columns:1fr;gap:10px}
+.item.rw{flex-direction:row;align-items:center;justify-content:space-between;gap:14px;padding:12px 16px}
+.rw .nm{flex:1;min-width:0}
+.rw h3{font-size:.98rem;line-height:1.3}
+.rw .rt{display:flex;align-items:center;gap:14px;flex:none}
+@media(max-width:560px){
+  .item.rw{flex-wrap:wrap}
+  .rw .nm{flex:1 1 100%}
+  .rw .rt{width:100%;justify-content:space-between}
+}
+
+/* ===== Pilihan waktu pembayaran ===== */
+.pay{border:0;margin:0;padding:0;display:grid;gap:10px;min-width:0}
+.pay legend{font-weight:700;font-size:.95rem;padding:0;margin-bottom:8px}
+.form label.opt{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;background:#fff;font-weight:400}
+.form label.opt:has(input:checked){border-color:var(--red);background:#fff0ee}
+.form .opt input{width:auto;padding:0;border:0;background:none;margin-top:5px;accent-color:var(--red);flex:none}
+.opt span{display:grid;gap:2px}
+.opt b{font-size:.98rem}
+.opt small{color:var(--mute);font-size:.86rem}
 </style>
 </head>
 <body>
@@ -109,8 +133,28 @@ section + section{padding-top:40px;border-top:2px dashed var(--line)}
 
 <main class="wrap">
   <div class="notice">
-    <b>Cara pesan:</b> pilih produk, isi data diri, lalu tekan <b>Kirim Pesanan</b>. Pesananmu langsung masuk ke kami. Kami akan menghubungi nomor WhatsApp kamu untuk konfirmasi stok dan jadwal antar/ambil. <b>Pembayaran dilakukan setelah pesanan sampai di tanganmu.</b> Harga sesuai katalog (harga kantor).
+    <b>Cara pesan:</b> pilih produk, isi data diri, pilih waktu pembayaran, lalu tekan <b>Kirim Pesanan</b>. Pesananmu langsung masuk ke kami. Kami akan menghubungi nomor WhatsApp kamu untuk konfirmasi stok dan jadwal antar/ambil. <b>Pembayaran bisa dilakukan di awal atau setelah pesanan diterima</b>, sesuai pilihanmu di bagian Ringkasan pesanan. Harga sesuai katalog (harga kantor).
   </div>
+
+  <section id="hampSec" hidden>
+    <div class="sec-h"><h2>🎄 Christmas Cookies Hampers <span class="badge">⏳ PO SAMPAI 10 DES</span></h2><span id="hampInfo">Pilihan paket kue kering spesial Natal</span></div>
+
+    <figure class="hbanner"><img src="Festive_Christmas_Cookie_Hampers_Poster.png" alt="Christmas Cookies Hampers: pilihan kemasan A, B, C, dan D. Close PO 10 Desember 2026" onerror="this.closest('figure').remove()"></figure>
+
+    <div class="note sec-note">🎁 <b>Sistem Pre-Order (PO).</b> <b>Close PO terakhir 10 Desember.</b> Pemesanan sesuai ketersediaan produk. Kami konfirmasi stok dan jadwal lewat WhatsApp.</div>
+
+    <h3 class="sub">(A) Kombinasi 2 Toples <small>Toples 1.000 ml</small></h3>
+    <div class="grid list" id="hampA"></div>
+
+    <h3 class="sub">(B) Kombinasi 2 Toples <small>Toples 600 ml</small></h3>
+    <div class="grid list" id="hampB"></div>
+
+    <h3 class="sub">(C) Kombinasi 2 Toples <small>Toples bulat 500 gr · semua Rp310.000</small></h3>
+    <div class="grid list" id="hampC"></div>
+
+    <h3 class="sub">(D) Kombinasi 3 Toples <small>Toples 600 ml</small></h3>
+    <div class="grid list" id="hampD"></div>
+  </section>
 
   <section>
     <div class="sec-h"><h2>Sambal Collection</h2><span>Sistem pre-order · pesan Selasa–Sabtu · siap Senin atau Selasa · botol 200 ml</span></div>
@@ -151,7 +195,14 @@ section + section{padding-top:40px;border-top:2px dashed var(--line)}
     <div class="form">
       <ul class="sum" id="sum"></ul>
       <div class="total"><span>Total</span><span id="total">Rp0</span></div>
-      <div class="note">💳 <b>Pembayaran:</b> transfer dilakukan <b>setelah pesanan sudah sampai di tanganmu</b>. Informasi nominal dan rekening akan kami kirim lewat WhatsApp.</div>
+
+      <fieldset class="pay">
+        <legend>💳 Pilih waktu pembayaran</legend>
+        <label class="opt"><input type="radio" name="bayar" value="Bayar setelah pesanan diterima" checked><span><b>Bayar setelah pesanan diterima</b><small>Transfer dilakukan setelah pesanan sampai di tanganmu.</small></span></label>
+        <label class="opt"><input type="radio" name="bayar" value="Bayar di awal"><span><b>Bayar di awal</b><small>Transfer dilakukan di awal, yaitu setelah pesananmu kami konfirmasi dan sebelum pesanan diantar/diambil.</small></span></label>
+      </fieldset>
+      <div class="note" id="payNote"></div>
+
       <p class="err" id="err" role="alert"></p>
       <div class="actions">
         <button class="btn" id="send">Kirim Pesanan</button>
@@ -171,7 +222,7 @@ section + section{padding-top:40px;border-top:2px dashed var(--line)}
     <p>Pesanan <b id="thxId"></b> atas nama <b id="thxNama"></b> senilai <b id="thxTotal"></b> sudah kami terima.</p>
     <div class="info">
       <p>📲 Kami akan menghubungi kamu lewat WhatsApp untuk konfirmasi stok dan menginformasikan jadwal antar/ambil.</p>
-      <p>💳 <b>Pembayaran via transfer dilakukan setelah pesanan sampai di tanganmu</b>, dan infonya kami kirim lewat WhatsApp.</p>
+      <p id="thxPay"></p>
       <p>Simpan nomor pesanan di atas untuk referensi.</p>
     </div>
     <div class="actions"><button class="btn" id="redo">Pesan lagi</button></div>
@@ -232,8 +283,57 @@ const COOKIES = [
     img:["LidahKucingRainbow.jpeg"]}
 ];
 
+// ===== Christmas Cookies Hampers (PO sampai 10 Desember 2026, WIB) =====
+const HAMP_UNTIL = "2026-12-10";
+const WIB = (d,t) => Date.parse(d+"T"+t+"+07:00");
+const HAMP_ON = WIB(HAMP_UNTIL,"23:59:59") >= Date.now();
+// [kode, nama, harga]
+const hmp = (lab,meta,pre) => a => ({id:pre+a[0],n:a[1],p:a[2],meta:meta,lab:lab,u:"paket",row:1});
+const HA = !HAMP_ON ? [] : [
+  ["1","Kue Kacang Premium + Kue Lidah Kucing Rainbow",276000]
+].map(hmp("Hampers A","Toples 1.000 ml","h-a"));
+const HB = !HAMP_ON ? [] : [
+  ["1","Kue Kacang Original + Kue Kacang Ijo",245000],
+  ["2","Kue Kacang Original + Kue Sagu Keju",250000],
+  ["3","Kue Kacang Original + Kue Kacang Coklat Mede",250000],
+  ["4","Kue Kacang Ijo + Kue Sagu Keju",257000],
+  ["5","Kue Sagu Keju + Kue Kacang Coklat Mede",263000]
+].map(hmp("Hampers B","Toples 600 ml","h-b"));
+const HC = !HAMP_ON ? [] : [
+  "Kue Semprit + Kue Lidah Kucing Original","Kue Semprit + Kue Nastar","Kue Semprit + Kue Nutella",
+  "Kue Semprit + Kue Coklat","Kue Semprit + Kue Kastengel","Kue Semprit + Kue Putri Salju",
+  "Kue Lidah Kucing Original + Kue Nastar","Kue Lidah Kucing Original + Kue Nutella",
+  "Kue Lidah Kucing Original + Kue Coklat","Kue Lidah Kucing Original + Kue Kastengel",
+  "Kue Lidah Kucing Original + Kue Putri Salju","Kue Nastar + Kue Nutella","Kue Nastar + Kue Coklat",
+  "Kue Nastar + Kue Kastengel","Kue Nastar + Kue Putri Salju","Kue Nutella + Kue Coklat",
+  "Kue Nutella + Kue Kastengel","Kue Nutella + Kue Putri Salju","Kue Coklat + Kue Kastengel",
+  "Kue Coklat + Kue Putri Salju","Kue Kastengel + Kue Putri Salju"
+].map((n,i)=>[String(i+1),n,310000]).map(hmp("Hampers C","Toples bulat 500 gr","h-c"));
+const HD = !HAMP_ON ? [] : [
+  ["1","Kue Kacang Original + Kue Kacang Ijo + Kue Sagu Keju",290000],
+  ["2","Kue Kacang Original + Kue Kacang Ijo + Kue Kacang Coklat Mede",290000],
+  ["3","Kue Kacang Original + Kue Sagu Keju + Kue Kacang Coklat Mede",295000],
+  ["4","Kue Kacang Ijo + Kue Sagu Keju + Kue Kacang Coklat Mede",302000]
+].map(hmp("Hampers D","Toples 600 ml","h-d"));
+
+// ===== Pilihan waktu pembayaran =====
+const BAYAR_TXT = {
+  "Bayar setelah pesanan diterima": {
+    note: "💳 <b>Pembayaran:</b> transfer dilakukan <b>setelah pesanan sudah sampai di tanganmu</b>. Informasi nominal dan rekening akan kami kirim lewat WhatsApp.",
+    thx: "💳 <b>Pembayaran via transfer dilakukan setelah pesanan sampai di tanganmu</b>, dan infonya kami kirim lewat WhatsApp."
+  },
+  "Bayar di awal": {
+    note: "💳 <b>Pembayaran:</b> transfer dilakukan <b>di awal</b>, setelah pesananmu kami konfirmasi dan sebelum pesanan diantar/diambil. Nominal dan rekening kami kirim lewat WhatsApp.",
+    thx: "💳 <b>Pembayaran via transfer dilakukan di awal</b>, setelah pesananmu kami konfirmasi. Nominal dan rekening kami kirim lewat WhatsApp."
+  }
+};
+const bayarNow=()=>{const r=document.querySelector('input[name="bayar"]:checked');return r?r.value:"Bayar setelah pesanan diterima";};
+function bayarUpdate(){payNote.innerHTML=BAYAR_TXT[bayarNow()].note;}
+document.querySelectorAll('input[name="bayar"]').forEach(r=>r.addEventListener("change",bayarUpdate));
+
 const rp=n=>"Rp"+n.toLocaleString("id-ID");
-const all=[...SAMBAL,...SAVORY,...BANANA,...COOKIES];
+const nm=x=>(x.lab?x.lab+": ":"")+x.n;
+const all=[...HA,...HB,...HC,...HD,...SAMBAL,...SAVORY,...BANANA,...COOKIES];
 const qty={},pete={};
 all.forEach(x=>qty[x.id]=0);
 
@@ -251,13 +351,28 @@ function setFoto(card,x){
 
 function card(x){
   const d=document.createElement("div");
-  d.className="item";d.id="c-"+x.id;
+  d.id="c-"+x.id;
+  const stepper=`<div class="step"><button type="button" data-d="-1" data-id="${x.id}" aria-label="Kurangi ${x.n}">−</button><output id="q-${x.id}">0</output><button type="button" data-d="1" data-id="${x.id}" aria-label="Tambah ${x.n}">+</button></div>`;
+  if(x.row){
+    d.className="item rw";
+    d.innerHTML=`<div class="nm"><h3>${x.n}</h3><div class="meta">${x.meta||""}</div></div><div class="rt"><span class="price">${rp(x.p)}</span>${stepper}</div>`;
+    return d;
+  }
+  d.className="item";
   d.innerHTML=`<div class="top"><div class="ico" aria-hidden="true">${x.i}</div><div><h3>${x.n}</h3><div class="meta">${x.meta||"Netto 200 ml"}</div></div></div>
   ${x.pete?`<label class="pete"><input type="checkbox" data-pete="${x.id}"> Tambah pete (harga sama)</label>`:""}
-  <div class="row"><span class="price">${rp(x.p)}<small class="meta"> / ${x.u||(x.pete?"botol":"pack")}</small></span>
-  <div class="step"><button type="button" data-d="-1" data-id="${x.id}" aria-label="Kurangi ${x.n}">−</button><output id="q-${x.id}">0</output><button type="button" data-d="1" data-id="${x.id}" aria-label="Tambah ${x.n}">+</button></div></div>`;
+  <div class="row"><span class="price">${rp(x.p)}<small class="meta"> / ${x.u||(x.pete?"botol":"pack")}</small></span>${stepper}</div>`;
   setFoto(d,x);
   return d;
+}
+HA.forEach(x=>hampA.append(card(x)));
+HB.forEach(x=>hampB.append(card(x)));
+HC.forEach(x=>hampC.append(card(x)));
+HD.forEach(x=>hampD.append(card(x)));
+if(HAMP_ON){
+  hampSec.hidden=false;
+  const sisa=Math.ceil((WIB(HAMP_UNTIL,"23:59:59")-Date.now())/864e5);
+  hampInfo.textContent=(sisa<=1?"⏳ PO ditutup hari ini":"⏳ Sisa "+sisa+" hari · Close PO terakhir 10 Desember");
 }
 SAMBAL.forEach(x=>sambal.append(card(x)));
 SAVORY.forEach(x=>savory.append(card(x)));
@@ -283,7 +398,7 @@ function update(){
     document.getElementById("c-"+x.id).classList.toggle("on",qty[x.id]>0);
   });
   L.forEach(l=>c+=l.q);
-  sum.innerHTML=L.length?L.map(l=>`<li><span>${l.q}× ${l.x.n}${l.pete?" (+pete)":""}</span><span>${rp(l.sub)}</span></li>`).join(""):'<li class="empty">Belum ada produk dipilih</li>';
+  sum.innerHTML=L.length?L.map(l=>`<li><span>${l.q}× ${nm(l.x)}${l.pete?" (+pete)":""}</span><span>${rp(l.sub)}</span></li>`).join(""):'<li class="empty">Belum ada produk dipilih</li>';
   total.textContent=total2.textContent=rp(totalNum());
   cnt.textContent=c+" item";
 }
@@ -296,17 +411,21 @@ function build(){
   if(!L.length)return {e:"Pilih minimal satu produk dulu ya."};
   if(!g("nama"))return {e:"Isi nama lengkap."};
   if(g("hp").replace(/\D/g,"").length<9)return {e:"Isi nomor WhatsApp yang benar."};
+  const bayar=bayarNow();
   return {d:{
     id:orderId(),nama:g("nama"),hp:g("hp"),metode:metode.value,
     alamat:g("alamat"),catatan:g("catatan"),website:g("website"),total:totalNum(),
-    items:L.map(l=>`${l.q}x ${l.x.n}${l.pete?" (tambah pete)":""} = ${rp(l.sub)}`).join("\n")
+    bayar:bayar,
+    items:L.map(l=>`${l.q}x ${nm(l.x)}${l.pete?" (tambah pete)":""} = ${rp(l.sub)}`).join("\n")+"\nPembayaran: "+bayar
   }};
 }
 function resetAll(){
   all.forEach(x=>{qty[x.id]=0;pete[x.id]=false;});
   document.querySelectorAll("[data-pete]").forEach(c=>c.checked=false);
   ["nama","hp","alamat","catatan","website"].forEach(i=>document.getElementById(i).value="");
-  metode.selectedIndex=0;err.textContent="";update();
+  metode.selectedIndex=0;err.textContent="";
+  document.querySelector('input[name="bayar"]').checked=true;bayarUpdate();
+  update();
 }
 function closeThx(){thx.classList.remove("show");}
 
@@ -318,6 +437,7 @@ send.onclick=async()=>{
     await fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",
       headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(r.d)});
     thxId.textContent=r.d.id;thxNama.textContent=r.d.nama;thxTotal.textContent=rp(r.d.total);
+    thxPay.innerHTML=BAYAR_TXT[r.d.bayar].thx;
     thx.classList.add("show");redo.focus();
   }catch(_){
     err.textContent="Pesanan belum terkirim. Periksa koneksi internet, lalu tekan Kirim Pesanan lagi.";
@@ -328,6 +448,7 @@ send.onclick=async()=>{
 redo.onclick=()=>{closeThx();resetAll();window.scrollTo({top:0,behavior:"smooth"});};
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeThx();});
 jump.onclick=()=>sum.scrollIntoView({behavior:"smooth",block:"center"});
+bayarUpdate();
 update();
 </script>
 </body>
