@@ -149,7 +149,7 @@ section + section{padding-top:40px;border-top:2px dashed var(--line)}
     <h3 class="sub">(B) Kombinasi 2 Toples <small>Toples 600 ml</small></h3>
     <div class="grid list" id="hampB"></div>
 
-    <h3 class="sub">(C) Kombinasi 2 Toples <small>Toples bulat 500 gr · semua Rp310.000</small></h3>
+    <h3 class="sub">(C) Kombinasi 2 Toples <small>Toples bulat 500 gr · semua Rp250.000</small></h3>
     <div class="grid list" id="hampC"></div>
 
     <h3 class="sub">(D) Kombinasi 3 Toples <small>Toples 600 ml</small></h3>
@@ -288,14 +288,14 @@ const HAMP_ON = WIB(HAMP_UNTIL,"23:59:59") >= Date.now();
 // [kode, nama, harga]
 const hmp = (lab,meta,pre) => a => ({id:pre+a[0],n:a[1],p:a[2],meta:meta,lab:lab,u:"paket",row:1});
 const HA = !HAMP_ON ? [] : [
-  ["1","Kue Kacang Premium + Kue Lidah Kucing Rainbow",276000]
+  ["1","Kue Kacang Premium + Kue Lidah Kucing Rainbow",220000]
 ].map(hmp("Hampers A","Toples 1.000 ml","h-a"));
 const HB = !HAMP_ON ? [] : [
-  ["1","Kue Kacang Original + Kue Kacang Ijo",245000],
-  ["2","Kue Kacang Original + Kue Sagu Keju",250000],
-  ["3","Kue Kacang Original + Kue Kacang Coklat Mede",250000],
-  ["4","Kue Kacang Ijo + Kue Sagu Keju",257000],
-  ["5","Kue Sagu Keju + Kue Kacang Coklat Mede",263000]
+  ["1","Kue Kacang Original + Kue Kacang Ijo",200000],
+  ["2","Kue Kacang Original + Kue Sagu Keju",210000],
+  ["3","Kue Kacang Original + Kue Kacang Coklat Mede",210000],
+  ["4","Kue Kacang Ijo + Kue Sagu Keju",217000],
+  ["5","Kue Sagu Keju + Kue Kacang Coklat Mede",223000]
 ].map(hmp("Hampers B","Toples 600 ml","h-b"));
 const HC = !HAMP_ON ? [] : [
   "Kue Semprit + Kue Lidah Kucing Original","Kue Semprit + Kue Nastar","Kue Semprit + Kue Nutella",
@@ -306,12 +306,12 @@ const HC = !HAMP_ON ? [] : [
   "Kue Nastar + Kue Kastengel","Kue Nastar + Kue Putri Salju","Kue Nutella + Kue Coklat",
   "Kue Nutella + Kue Kastengel","Kue Nutella + Kue Putri Salju","Kue Coklat + Kue Kastengel",
   "Kue Coklat + Kue Putri Salju","Kue Kastengel + Kue Putri Salju"
-].map((n,i)=>[String(i+1),n,310000]).map(hmp("Hampers C","Toples bulat 500 gr","h-c"));
+].map((n,i)=>[String(i+1),n,250000]).map(hmp("Hampers C","Toples bulat 500 gr","h-c"));
 const HD = !HAMP_ON ? [] : [
-  ["1","Kue Kacang Original + Kue Kacang Ijo + Kue Sagu Keju",290000],
-  ["2","Kue Kacang Original + Kue Kacang Ijo + Kue Kacang Coklat Mede",290000],
-  ["3","Kue Kacang Original + Kue Sagu Keju + Kue Kacang Coklat Mede",295000],
-  ["4","Kue Kacang Ijo + Kue Sagu Keju + Kue Kacang Coklat Mede",302000]
+  ["1","Kue Kacang Original + Kue Kacang Ijo + Kue Sagu Keju",240000],
+  ["2","Kue Kacang Original + Kue Kacang Ijo + Kue Kacang Coklat Mede",240000],
+  ["3","Kue Kacang Original + Kue Sagu Keju + Kue Kacang Coklat Mede",245000],
+  ["4","Kue Kacang Ijo + Kue Sagu Keju + Kue Kacang Coklat Mede",252000]
 ].map(hmp("Hampers D","Toples 600 ml","h-d"));
 
 // ===== Pilihan waktu pembayaran =====
